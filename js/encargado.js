@@ -186,7 +186,7 @@ document.getElementById("btn-confirmar-entrada").addEventListener("click",async(
     agregarConsumoAlBatch(batch,{plato:prod,consumos,produccionId:movRef.id,usuarioNombre:usuarioActual.nombre,existe:(pid)=>productos.some(p=>p.id===pid)});
     await batch.commit();
     const extra=consumos.length?` · ${consumos.length} insumo(s) descontado(s)`:"";
-    mostrarMsg(msgEl,"ok",`✓ ${cantidad} ${prod.unidad_medida} ingresados al acopio${extra}.`);
+    mostrarMsg(msgEl,"ok",`✓ ${cantidad} ${prod.unidad_medida} de ${prod.nombre} ingresados al acopio${extra}.`);
     document.getElementById("ent-cantidad").value="1"; cargarMovimientos();
   }catch(err){mostrarMsg(msgEl,"error","Error: "+err.message);}
   finally{btn.disabled=false;btn.innerHTML="Registrar entrada";}
@@ -300,7 +300,7 @@ document.getElementById("btn-confirmar-salida").addEventListener("click",async()
       if(!prod.stock_despacho)prod.stock_despacho={};
       prod.stock_despacho[origen]=Math.max(0,stockSector-cantidad);
       await addDoc(collection(db,"movimientos"),{fecha_hora:serverTimestamp(),id_usuario:auth.currentUser?.uid||null,nombre_usuario:usuarioActual.nombre,id_producto:prodId,nombre_producto:prod.nombre,tipo:"RETIRO",cantidad,unidad:prod.unidad_medida,motivo:obs?`${motivo} — ${obs}`:motivo,origen,destino:"consumo"});
-      mostrarMsg(msgEl,"ok",`✓ Retiro de ${cantidad} ${prod.unidad_medida} desde ${origen}.`);
+      mostrarMsg(msgEl,"ok",`✓ Retiro de ${cantidad} ${prod.unidad_medida} de ${prod.nombre} desde ${origen}.`);
       document.getElementById("sal-cantidad").value="1"; cargarMovimientos();
     }catch(err){mostrarMsg(msgEl,"error","Error: "+err.message);}
     finally{btn.disabled=false;btn.innerHTML="Registrar retiro";}
@@ -325,7 +325,7 @@ document.getElementById("btn-confirmar-salida").addEventListener("click",async()
       await updateDoc(doc(db,"productos",prodId),{stock_deposito:increment(-cantidad)});
     }
     await addDoc(collection(db,"movimientos"),{fecha_hora:serverTimestamp(),id_usuario:auth.currentUser?.uid||null,nombre_usuario:usuarioActual.nombre,id_producto:prodId,nombre_producto:prod.nombre,tipo:"RETIRO",cantidad,unidad:prod.unidad_medida,motivo:obs?`${motivo} — ${obs}`:motivo,origen:"acopio",destino});
-    mostrarMsg(msgEl,"ok",destino!=="consumo"?`✓ Retiro de ${cantidad} ${prod.unidad_medida} → ${destino}.`:`✓ Retiro registrado (${motivo}).`);
+    mostrarMsg(msgEl,"ok",destino!=="consumo"?`✓ Retiro de ${cantidad} ${prod.unidad_medida} de ${prod.nombre} → ${destino}.`:`✓ Retiro registrado: ${cantidad} ${prod.unidad_medida} de ${prod.nombre} (${motivo}).`);
     document.getElementById("sal-cantidad").value="1"; cargarMovimientos();
   }catch(err){mostrarMsg(msgEl,"error","Error: "+err.message);}
   finally{btn.disabled=false;btn.innerHTML="Registrar retiro";}
