@@ -993,7 +993,7 @@ document.getElementById("btn-confirmar-entrada").addEventListener("click", async
       usuarioNombre: usuarioActual.nombre, existe: (pid) => productos.some(p => p.id === pid) });
     await batch.commit();
     const extra = consumos.length ? ` · ${consumos.length} insumo(s) descontado(s)` : "";
-    mostrarMsg(msgEl,"ok",`✓ ${cantidad} ${prod.unidad_medida} ingresados al acopio${extra}.`);
+    mostrarMsg(msgEl,"ok",`✓ ${cantidad} ${prod.unidad_medida} de ${prod.nombre} ingresados al acopio${extra}.`);
     document.getElementById("ent-cantidad").value = "1";
     cargarMovRecientes();
   } catch(err) { mostrarMsg(msgEl,"error","Error: " + err.message); }
@@ -1125,7 +1125,7 @@ document.getElementById("btn-confirmar-salida").addEventListener("click", async 
         nombre_producto: prod.nombre, tipo: "RETIRO", cantidad, unidad: prod.unidad_medida,
         motivo: obs ? `${motivo} — ${obs}` : motivo, origen, destino: "consumo"
       });
-      mostrarMsg(msgEl,"ok",`✓ Retiro de ${cantidad} ${prod.unidad_medida} desde ${origen}.`);
+      mostrarMsg(msgEl,"ok",`✓ Retiro de ${cantidad} ${prod.unidad_medida} de ${prod.nombre} desde ${origen}.`);
       document.getElementById("sal-cantidad").value = "1";
       cargarMovRecientes();
     } catch(err) { mostrarMsg(msgEl,"error","Error: " + err.message); }
@@ -1165,7 +1165,7 @@ document.getElementById("btn-confirmar-salida").addEventListener("click", async 
       nombre_producto: prod.nombre, tipo: "RETIRO", cantidad, unidad: prod.unidad_medida,
       motivo: obs ? `${motivo} — ${obs}` : motivo, origen: "acopio", destino
     });
-    mostrarMsg(msgEl,"ok", destino !== "consumo" ? `✓ Retiro de ${cantidad} ${prod.unidad_medida} → ${destino}.` : `✓ Retiro registrado (${motivo}).`);
+    mostrarMsg(msgEl,"ok", destino !== "consumo" ? `✓ Retiro de ${cantidad} ${prod.unidad_medida} de ${prod.nombre} → ${destino}.` : `✓ Retiro registrado: ${cantidad} ${prod.unidad_medida} de ${prod.nombre} (${motivo}).`);
     document.getElementById("sal-cantidad").value = "1";
     cargarMovRecientes();
   } catch(err) { mostrarMsg(msgEl,"error","Error: " + err.message); }

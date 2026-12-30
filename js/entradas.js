@@ -102,7 +102,7 @@ document.getElementById("btn-confirmar-entrada").addEventListener("click", async
     // Reflejo local del consumo de insumos (permite negativo)
     for (const c of consumos) { const ins = productos.find(p => p.id === c.id); if (ins) ins.stock_deposito = (ins.stock_deposito??0) - c.cantidad; }
     actualizarInfo();
-    mostrarFlash();
+    mostrarFlash(`↑ ${cantidad} ${prod.unidad_medida} de ${prod.nombre} ingresados`);
     document.getElementById("ent-cantidad").value = "1";
     document.getElementById("ent-obs").value = "";
     msgEl.classList.remove("show");
@@ -134,7 +134,7 @@ async function cargarEntradasHoy() {
   }).join("");
 }
 
-function mostrarFlash() { const el=document.getElementById("flash-ok"); el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2500); }
+function mostrarFlash(texto="✓ Registrado") { const el=document.getElementById("flash-ok"); el.textContent=texto; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2500); }
 function mostrarMsg(el,tipo,texto) { el.textContent=texto; el.className=`msg show msg-${tipo==="error"?"error":"ok"}`; }
 
 // El sello de versión lo aplica js/version.js (cargado desde el HTML de la vista).

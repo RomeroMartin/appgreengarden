@@ -191,7 +191,7 @@ document.getElementById("btn-confirmar-salida").addEventListener("click", async 
       prod.stock_despacho[origen]=Math.max(0,stockSector-cantidad);
       await addDoc(collection(db,"movimientos"),{fecha_hora:serverTimestamp(),id_usuario:auth.currentUser?.uid||null,nombre_usuario:usuarioActual.nombre,id_producto:prodId,nombre_producto:prod.nombre,tipo:"RETIRO",cantidad,unidad:prod.unidad_medida,motivo:obs?`${motivo} — ${obs}`:motivo,origen,destino:"consumo"});
       actualizarInfo();
-      mostrarFlash(`↓ Retiro desde ${origen}`);
+      mostrarFlash(`↓ ${cantidad} ${prod.unidad_medida} de ${prod.nombre} retirados desde ${origen}`);
       document.getElementById("sal-cantidad").value="1";
       document.getElementById("sal-obs").value="";
       msgEl.classList.remove("show");
@@ -231,7 +231,7 @@ document.getElementById("btn-confirmar-salida").addEventListener("click", async 
     await addDoc(collection(db,"movimientos"),{fecha_hora:serverTimestamp(),id_usuario:auth.currentUser?.uid||null,nombre_usuario:usuarioActual.nombre,id_producto:prodId,nombre_producto:prod.nombre,tipo:"RETIRO",cantidad,unidad:prod.unidad_medida,motivo:obs?`${motivo} — ${obs}`:motivo,origen:"acopio",destino});
 
     actualizarInfo();
-    mostrarFlash(destino !== "consumo" ? `↓ Retiro → ${destino}` : `↓ ${motivo} registrado`);
+    mostrarFlash(destino !== "consumo" ? `↓ ${cantidad} ${prod.unidad_medida} de ${prod.nombre} → ${destino}` : `↓ ${cantidad} ${prod.unidad_medida} de ${prod.nombre} (${motivo})`);
     document.getElementById("sal-cantidad").value="1";
     document.getElementById("sal-obs").value="";
     msgEl.classList.remove("show");
